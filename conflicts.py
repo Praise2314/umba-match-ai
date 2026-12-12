@@ -6,5 +6,9 @@ def find_clashes(shelf):
         if pair[0] in shelf and pair[1] in shelf:
             print("warning: ", pair[0], "and", pair[1], "should not be used together")
 
-my_shelf = ["Retinol", "Niacinamide", "Vitamin C", "Glycolic Acid"]
-find_clashes(my_shelf)
+answer = input("What products are on your shelf?")
+shelf = answer.split(",") # split cuts the text at each comma and turns it into a list
+clean_shelf = []
+for item in shelf:
+    clean_shelf.append(item.strip())
+find_clashes(clean_shelf)

@@ -91,6 +91,9 @@ collection.upsert( documents=[     # 1. Retinol
         "allantoin",
         "urea",
         "licorice_root",])
-results = collection.query( query_texts=["What calms redness?"],
-    n_results=1)
-print(results["documents"])
+
+
+def find_notes(question):
+    results = collection.query(query_texts=[question], n_results=3)
+    return results["documents"][0]
+print(find_notes("What calms redness?"))

@@ -1,7 +1,7 @@
 import chromadb
-client = chromadb.Client() #client is the object that allows you to interact with the database
-collection = client.create_collection(name ="skincare")
-collection.add( documents=[     # 1. Retinol
+client = chromadb.PersistentClient(path="umba_db") #client is the object that allows you to interact with the database
+collection = client.get_or_create_collection(name ="skincare")
+collection.upsert( documents=[     # 1. Retinol
         "Retinol is a vitamin A ingredient that speeds up skin renewal and helps with fine lines, uneven texture and acne. Use it at night only, start 2 to 3 times a week, and wear sunscreen in the day. Avoid using it on the same night as strong exfoliating acids or benzoyl peroxide. Not recommended during pregnancy.",
         # 2. Vitamin C
         "Vitamin C (ascorbic acid) is an antioxidant that brightens skin, fades dark spots and helps protect against sun damage. Use it in the morning under sunscreen. Keep it away from benzoyl peroxide, which can make it less effective.",
